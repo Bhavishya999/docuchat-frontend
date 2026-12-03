@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+:root {
+  --bg-deep:    #08080f;
+  --bg-base:    #0d0d1a;
+  --bg-surface: #111120;
+  --bg-raised:  #161628;
+  --bg-hover:   #1c1c32;
+  --border:     #1e1e35;
+  --border-mid: #262640;
+  --border-hi:  #2e2e50;
+  --primary:    #6366f1;
+  --primary-hi: #818cf8;
+  --accent:     #8b5cf6;
+  --text-1:     #f0f0fb;
+  --text-2:     #9898b8;
+  --text-3:     #55556e;
+  --text-4:     #30304a;
+  --success:    #34d399;
+  --danger:     #f87171;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hi); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse-bar {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-spin { animation: spin 0.8s linear infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-raised) 25%, var(--bg-hover) 50%, var(--bg-raised) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.msg-enter {
+  animation: fadeIn 0.18s ease forwards;
+}

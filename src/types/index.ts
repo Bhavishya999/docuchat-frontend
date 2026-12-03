@@ -1,6 +1,17 @@
 export interface Document {
   id: string;
   name: string;
+  size: number;
+  createdAt: string;
+  chunks: number;
+  status: 'COMPLETED';
+}
+
+export interface Pagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface ChatSource {
