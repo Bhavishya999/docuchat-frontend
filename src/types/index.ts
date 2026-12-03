@@ -28,3 +28,21 @@ export interface Message {
   sources?: ChatSource[];
   isError?: boolean;
 }
+
+export interface ConversationMessage {
+  role: MessageRole;
+  content: string;
+}
+
+// ─── API response shapes (mirror backend contract) ────────────────────────────
+
+export type ApiSuccess<T, M = Record<string, unknown>> = {
+  success: true;
+  data: T;
+  meta?: M;
+};
+
+export type ApiError = {
+  success: false;
+  error: { code: string; message: string };
+};
