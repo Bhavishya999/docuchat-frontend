@@ -5,12 +5,12 @@ import type { Message } from '../types/index';
 
 export function useChat() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isPending, setIsPending] = useState(false);
 
   const ask = useCallback(async (question: string) => {
     const userMessage: Message = { id: uuidv4(), role: 'user', content: question };
     setMessages(prev => [...prev, userMessage]);
-    setIsLoading(true);
+    setIsPending(true);
 
     try {
       const { answer, sources } = await sendQuestion(question);
@@ -30,11 +30,15 @@ export function useChat() {
       };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
-      setIsLoading(false);
+      setIsPending(false);
     }
   }, []);
 
   const clearMessages = useCallback(() => setMessages([]), []);
 
-  return { messages, isLoading, ask, clearMessages };
+  const lastWasError = messages.length > 0 && messages[messages.length - 1].isError === true;
+  const questionCount = messages.filter(m => m.role === 'user').length;
+  const hasMessages = messages.length > 0;
+
+  return { messages, isPending, lastWasError, questionCount, hasMessages, ask, clearMessages };
 }

@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import type { Document, ChatSource } from '../types/index';
+import type { Document, Pagination, ChatSource } from '../types/index';
 
 const client = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
@@ -24,10 +24,15 @@ export async function uploadDocument(file: File): Promise<{ documentId: string; 
   }
 }
 
-export async function fetchDocuments(): Promise<Document[]> {
+export async function fetchDocuments(
+  page: number,
+  limit: number,
+): Promise<{ documents: Document[]; pagination: Pagination }> {
   try {
-    const { data } = await client.get<{ documents: Document[] }>('/documents');
-    return data.documents;
+    const { data } = await client.get<{ documents: Document[]; pagination: Pagination }>('/documents', {
+      params: { page, limit },
+    });
+    return data;
   } catch (err) {
     throw new Error(extractError(err));
   }
